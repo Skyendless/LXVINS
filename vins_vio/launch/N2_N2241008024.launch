@@ -1,0 +1,4 @@
+<launch>
+    <node name="fibo_vio_node" pkg="fibo_vio" type="fibo_vio_node" output="screen" args="$(find fibo_vio)/config/N2_N2241008024/vio_accuracy.yaml" launch-prefix="gdb -q -ex 'set pagination off' -ex run --args">
+    </node>
+</launch>

@@ -1,0 +1,114 @@
+%YAML:1.0
+ 
+#common parameters
+#support: 1 imu 1 cam; 1 imu 2 cam: 2 cam; 
+odom: 1
+imu: 1         
+num_of_cam: 2
+
+odom_link_name: "base_car_link" 
+half_img_size: 0
+half_img_fps: 0
+
+odom_topic: "/odom"
+imu_topic: "/camera/imu"
+# imu_topic: "/IMU_data"
+image0_topic: "/camera/left/rect/image"
+image0_info_topic: "/camera/left/rect/info"
+image1_topic: "/camera/right/rect/image"
+image1_info_topic: "/camera/right/rect/info"
+
+output_path: "/home/huws/vins_output/"
+ 
+cam0_calib: "left.yaml"
+cam1_calib: "right.yaml"
+image_width: 640
+image_height: 480
+   
+# Extrinsic parameter between IMU and Camera.
+estimate_extrinsic: 0   # 0  Have an accurate extrinsic parameters. We will trust the following imu^R_cam, imu^T_cam, don't change it.
+                        # 1  Have an initial guess about extrinsic parameters. We will optimize around your initial guess.
+ 
+# feynmen structure parameter
+# imu_T_cam0: !!opencv-matrix #cam0 coordinate under imu coordinate
+#    rows: 4
+#    cols: 4
+#    dt: d
+#    data: [ -1.0, 0.0, 0.0, -0.007032,
+#             0.0, 1.0, 0.0, 0.007035,
+#             0.0, 0.0, -1., -0.015,
+#             0. , 0. , 0. ,  1.       ]
+
+# imu_T_cam1: !!opencv-matrix
+#    rows: 4
+#    cols: 4
+#    dt: d
+#    data: [ -1.0, 0.0, 0.0, -0.06232,
+#             0.0, 1.0, 0.0,  0.007035,
+#             0.0, 0.0, -1.,  -0.015,
+#             0. , 0. , 0. , 1.       ]
+
+# kalibr calibration parameter
+imu_T_cam0: !!opencv-matrix
+   rows: 4
+   cols: 4
+   dt: d
+   data: [-0.99998334,  0.00531649,  0.0022489,  -0.00584098,
+          0.00531574,  0.99998581, -0.00033903,  0.00545001,
+         -0.00225067, -0.00032707, -0.99999741, -0.03543308,
+          0.,          0.,          0.,          1.       ]
+
+imu_T_cam1: !!opencv-matrix
+   rows: 4
+   cols: 4
+   dt: d
+   data: [-0.9999807,   0.00529707,  0.00324684, -0.06101573,
+          0.00529664,  0.99998596, -0.0001409,   0.00571443,
+         -0.00324754, -0.0001237,  -0.99999472, -0.03553461,
+          0.,          0.,          0.,          1.        ]
+
+body_T_imu: !!opencv-matrix
+   rows: 4
+   cols: 4
+   dt: d
+   data: [0, 1, 0, -0.025,
+          0, 0, -1, 0,
+          -1, 0, 0, 0.16,
+          0, 0, 0, 1]
+ 
+#Multiple thread support
+multiple_thread: 1
+
+#feature traker paprameters
+use_gftt: 1
+use_clahe: 0
+max_cnt: 150            # max feature number in feature tracking
+min_dist: 30            # min distance between two features 
+border_size: 7          # mask border size
+freq: 10                # frequence (Hz) of publish tracking result. At least 10Hz for good estimation. If set 0, the frequence will be same as raw image 
+F_threshold: 1.0        # ransac threshold (pixel)
+show_track: 1           # publish tracking image as topic
+flow_back: 1            # perform forward and backward optical flow to improve feature tracking accuracy
+klt_win_size: 21
+klt_pyr_lvl: 3
+ 
+#optimization parameters
+max_solver_time: 0.04  # max solver itration time (ms), to guarantee real time
+max_num_iterations: 8   # max solver itrations, to guarantee real time
+keyframe_parallax: 10.0 # keyframe selection threshold (pixel)
+ 
+#imu parameters       The more accurate parameters you provide, the better performance
+acc_n: 0.1          # accelerometer measurement noise standard deviation. #0.2   0.04
+gyr_n: 0.004         # gyroscope measurement noise standard deviation.     #0.05  0.004
+acc_w: 0.001        # accelerometer bias random work noise standard deviation.  #0.002
+gyr_w: 0.00004       # gyroscope bias random work noise standard deviation.     #4.0e-5
+g_norm: 9.8         # gravity magnitude
+ 
+#unsynchronization parameters
+estimate_td: 1                      # online estimate time offset between camera and imu
+td: -0.00654857670                # initial value of time offset. unit: s. readed image clock + td = real image clock (IMU clock)
+ 
+#loop closure parameters
+load_previous_pose_graph: 0        # load and reuse previous pose graph; load from 'pose_graph_save_path'
+pose_graph_save_path: "/home/huws/vins_output/" # save and load path
+save_image: 0                   # save image in pose graph for visualization prupose; you can close this function by setting 0 

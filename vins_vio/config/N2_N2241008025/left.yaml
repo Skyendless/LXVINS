@@ -1,0 +1,30 @@
+%YAML:1.0
+---
+model_type: PINHOLE
+camera_name: camera
+image_width: 640
+image_height: 480
+distortion_parameters:
+   k1: 0.006962579808382715
+   k2: -0.002418872076446392
+   p1: 0.0008024067006229653
+   p2: 1.2021164922088072e-08
+projection_parameters:
+   fx: 330.29428352564554
+   fy: 330.13731135750817
+   cx: 326.965042328719
+   cy: 223.67998626396158
+
+
+
+# kalibr parameter
+# distortion_parameters:
+#    k1: 0.006962579808382715
+#    k2: -0.002418872076446392
+#    p1: 0.0008024067006229653
+#    p2: 1.2021164922088072e-08
+# projection_parameters:
+#    fx: 330.29428352564554
+#    fy: 330.13731135750817
+#    cx: 326.965042328719
+#    cy: 223.67998626396158

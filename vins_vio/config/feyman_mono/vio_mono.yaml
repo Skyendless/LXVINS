@@ -1,0 +1,108 @@
+%YAML:1.0
+ 
+#common parameters
+#support: 1 imu 1 cam; 1 imu 2 cam: 2 cam; 
+odom: 0
+imu: 1         
+num_of_cam: 1  
+
+odom_link_name: "base_car_link" 
+half_img_size: 0
+half_img_fps: 1
+
+odom_topic: "/odom"
+imu_topic: "/feynman_camera/fibocom/imu_single"
+# imu_topic: "/IMU_data"
+image0_topic: "/feynman_camera/fibocom/leftir/image_rect_color"
+image1_topic: "/feynman_camera/fibocom/rightir/image_rect_color"
+output_path: "/home/huws/vins_output/"
+ 
+cam0_calib: "left.yaml"
+cam1_calib: "right.yaml"
+image_width: 640
+image_height: 400
+   
+# Extrinsic parameter between IMU and Camera.
+estimate_extrinsic: 0   # 0  Have an accurate extrinsic parameters. We will trust the following imu^R_cam, imu^T_cam, don't change it.
+                        # 1  Have an initial guess about extrinsic parameters. We will optimize around your initial guess.
+ 
+imu_T_cam0: !!opencv-matrix #cam0 coordinate under imu coordinate
+   rows: 4
+   cols: 4
+   dt: d
+   data: [-0.999896, -0.004421, 0.013754, 0.013606,
+           0.004423, -0.999990, 0.000139, -0.001586,
+           0.013753, 0.000200, 0.999905, -0.024862,
+           0.0, 0.0, 0.0, 1.0]
+ 
+imu_T_cam1: !!opencv-matrix
+   rows: 4
+   cols: 4
+   dt: d
+   data: [-9.99896000e-01, -3.82040891e-03,  1.45821890e-02, -4.09137654e-02,
+           4.42300000e-03, -9.99991734e-01, -2.51667359e-04, -1.34483400e-03,
+           1.37530000e-02, -1.97297563e-04,  9.99892663e-01, -2.41121117e-02,
+           0.00000000e+00,  0.00000000e+00,  0.00000000e+00,  1.00000000e+00] 
+
+# imu_T_cam0: !!opencv-matrix #cam0 coordinate under imu coordinate
+#    rows: 4
+#    cols: 4
+#    dt: d
+#    data: [ 0.0, 0.0, -1.0, -0.4,
+#            -1.0, 0.0, 0.0, 0.027,
+#            0.0, -1.0, 0.0, 0.05,
+#            0.0, 0.0, 0.0, 1.0]
+ 
+# imu_T_cam1: !!opencv-matrix
+#    rows: 4
+#    cols: 4
+#    dt: d
+#    data: [ 0.0, 0.0, -1.0, -0.4,
+#            -1.0, 0.0, 0.0, -0.0275,
+#            0.0, -1.0, 0.0, 0.05,
+#            0.0, 0.0, 0.0, 1.0]
+
+body_T_imu: !!opencv-matrix
+   rows: 4
+   cols: 4
+   dt: d
+   data: [0, 1, 0, 0,
+          0, 0, 1, -0.16,
+          1, 0, 0, -0.242,
+          0, 0, 0, 1] 
+ 
+#Multiple thread support
+multiple_thread: 1
+ 
+#feature traker paprameters
+use_gftt: 0
+use_clahe: 1
+max_cnt: 150            # max feature number in feature tracking
+min_dist: 30            # min distance between two features 
+freq: 10                # frequence (Hz) of publish tracking result. At least 10Hz for good estimation. If set 0, the frequence will be same as raw image 
+F_threshold: 1.0        # ransac threshold (pixel)
+show_track: 1           # publish tracking image as topic
+flow_back: 1            # perform forward and backward optical flow to improve feature tracking accuracy
+klt_win_size: 15
+klt_pyr_lvl: 3
+ 
+#optimization parameters
+max_solver_time: 0.04  # max solver itration time (ms), to guarantee real time
+max_num_iterations: 8   # max solver itrations, to guarantee real time
+keyframe_parallax: 10.0 # keyframe selection threshold (pixel)
+ 
+#imu parameters       The more accurate parameters you provide, the better performance
+acc_n: 0.1          # accelerometer measurement noise standard deviation. #0.2   0.04
+gyr_n: 0.01         # gyroscope measurement noise standard deviation.     #0.05  0.004
+acc_w: 0.001        # accelerometer bias random work noise standard deviation.  #0.002
+gyr_w: 0.0001       # gyroscope bias random work noise standard deviation.     #4.0e-5
+g_norm: 9.8         # gravity magnitude
+ 
+#unsynchronization parameters
+estimate_td: 1                      # online estimate time offset between camera and imu
+td: 0.0                             # initial value of time offset. unit: s. readed image clock + td = real image clock (IMU clock)
+ 
+#loop closure parameters
+load_previous_pose_graph: 0        # load and reuse previous pose graph; load from 'pose_graph_save_path'
+pose_graph_save_path: "/home/huws/vins_output/" # save and load path
+save_image: 0                   # save image in pose graph for visualization prupose; you can close this function by setting 0 

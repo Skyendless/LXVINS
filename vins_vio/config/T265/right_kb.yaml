@@ -1,0 +1,16 @@
+%YAML:1.0
+---
+#camera calibration 
+model_type: KANNALA_BRANDT
+camera_name: camera
+image_width: 848
+image_height: 800
+projection_parameters:
+   k2: -0.012823180295527
+   k3: 0.0542213916778564
+   k4: -0.0505035482347012
+   k5: 0.0101318396627903
+   mu: 287.282409667969
+   mv: 287.519989013672
+   u0: 422.424896240234
+   v0: 393.297210693359
